@@ -1,16 +1,25 @@
 {
   "mcpServers": {
-    "naukri-job-assistant": {
-      "command": "uv",
-      "args": [
-        "--directory",
-        "C:\\PATH\\TO\\Naukri-mcp-server", 
-        "run",
-        "python",
-        "main.py"
-      ]
-    }
+    "Naukri Job Assistant": {
+  "command": "C:\\Scripts\\uv.exe",      //complete uv path open CMD execute [where uv] command you will got the actual path
+  "args": [
+    "run",
+    "--project",
+    "C:\\naukri-job-mcp",     //replace with the path to your Naukri-mcp-server directory
+    "python",
+    "C:\\\\naukri-job-mcp\\main.py"           //complete main.py file path
+  ],
+  "env": {},
+  "transport": "stdio",
+  "type": null,
+  "cwd": "C:\\naukri-job-mcp",                     //complete directory path
+  "timeout": null,
+  "keep_alive": null,
+  "description": "Naukri Job Search and Application Tracking MCP",
+  "icon": null,
+  "authentication": null
+}
   }
 }
 
-//Line 7 replace with the path to your Naukri-mcp-server directory
+// After adding the correct path copy this and open Claude desktop than settings then developer option click on edit conif.json file open in VS-code and add this mcp config data inside mcp server tag, than save and close the cloude desktop and again restart.
