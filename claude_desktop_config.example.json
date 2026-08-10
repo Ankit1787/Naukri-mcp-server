@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "naukri-job-assistant": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "C:\\PATH\\TO\\Naukri-mcp-server", 
+        "run",
+        "python",
+        "main.py"
+      ]
+    }
+  }
+}
+
+//Line 7 replace with the path to your Naukri-mcp-server directory

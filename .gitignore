@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Personal configuration
+config.py
+
+# Environment / secrets
+.env
+.env.*
+
+# Generated Naukri data
+naukri/*.csv
+naukri/*.xlsx
+naukri/processed_jobs.json
+
+# Playwright
+playwright-report/
+test-results/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

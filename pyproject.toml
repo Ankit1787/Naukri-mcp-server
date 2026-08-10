@@ -1,0 +1,21 @@
+[project]
+name = "naukri-job-mcp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Prabhat Chaurasiya", email = "chaurasiyashyamu88@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastmcp>=3.4.6",
+    "openpyxl>=3.1.5",
+    "playwright>=1.62.0",
+]
+
+[project.scripts]
+naukri-job-mcp = "naukri_job_mcp:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
