@@ -363,7 +363,7 @@ async def find_job_cards(page):
     return None
 
 
-async def scrape_one(page, role, location, days):
+async def scrape_one(page, role, location, days, page_number=1):
     role_slug = quote(role).replace("%20", "-").lower()
     location_slug = quote(location).replace("%20", "-").lower()
 
@@ -374,8 +374,11 @@ async def scrape_one(page, role, location, days):
         f"&l={quote(location)}"
     )
 
+    if page_number > 1:
+        url += f"&pageNo={page_number}"
+
     print(
-        f"SEARCH|{role}|{location}",
+        f"SEARCH|{role}|{location}|page={page_number}",
         flush=True,
     )
 
@@ -518,6 +521,8 @@ def save_csv(jobs):
 
 
 async def run(args):
+    args.max_pages = max(1, min(int(args.max_pages), 10))
+
     print(
         f"START|roles={len(args.roles)}|"
         f"locations={len(args.locations)}|"
@@ -530,7 +535,7 @@ async def run(args):
     async with async_playwright() as playwright:
 
         browser = await playwright.chromium.launch(
-            headless=False,
+            headless=args.headless,
         )
 
         context = await browser.new_context(
@@ -553,15 +558,19 @@ async def run(args):
 
         for role in args.roles:
             for location in args.locations:
+                for page_number in range(1, args.max_pages + 1):
+                    jobs = await scrape_one(
+                        page,
+                        role,
+                        location,
+                        args.days,
+                        page_number,
+                    )
 
-                jobs = await scrape_one(
-                    page,
-                    role,
-                    location,
-                    args.days,
-                )
+                    all_jobs.extend(jobs)
 
-                all_jobs.extend(jobs)
+                    if not jobs:
+                        break
 
         await browser.close()
 
@@ -646,6 +655,12 @@ parser.add_argument(
     type=float,
     default=None,
     help="Maximum years of experience",
+)
+
+parser.add_argument(
+    "--headless",
+    action="store_true",
+    help="Hide the Chromium window (Naukri may block headless browsers)",
 )
 
 

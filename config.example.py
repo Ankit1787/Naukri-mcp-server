@@ -25,10 +25,10 @@ EXCLUDE_ROLES = [
     "Support Engineer",
 ]
 
-MIN_EXPERIENCE = 
-MAX_EXPERIENCE = 
+MIN_EXPERIENCE = 0
+MAX_EXPERIENCE = 10
 
-MIN_SALARY = 
+MIN_SALARY = 0
 
 NOTICE_PERIOD = ""
 
@@ -43,7 +43,7 @@ PROFILE = {
     "expected_ctc": "",
     "notice_period": "",
     "qualification": "",
-    "graduation_year": ,
+    "graduation_year": None,
     "work_authorization": "Indian Citizen",
     "willing_to_relocate": True,
 }

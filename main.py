@@ -540,7 +540,7 @@ def daily_job_search(
     locations = locations[:4]
 
     days = max(1, min(int(posted_within_days), 7))
-    pages = 1
+    pages = max(1, min(int(max_pages), 10))
     limit = max(1, min(int(top_jobs), 100))
 
     combinations = [
@@ -617,6 +617,7 @@ def daily_job_search(
             "roles": roles,
             "locations": locations,
             "posted_within_days": days,
+            "max_pages": pages,
             "total_combinations": len(combinations),
             "successful_searches": successful,
             "failed_searches": failed,
@@ -665,7 +666,7 @@ def search_naukri_jobs(
         role,
         location,
         max(1, min(posted_within_days, 7)),
-        1,
+        max(1, min(int(max_pages), 10)),
     )
 
     return {
@@ -1053,8 +1054,8 @@ def get_job_preferences():
 # START
 # ============================================================
 
-if __name__ == "__main__":
-
+def run_server():
+    """Run the MCP server over stdio, or HTTP when requested."""
     if "--http" in sys.argv:
         mcp.run(
             transport="http",
@@ -1063,3 +1064,7 @@ if __name__ == "__main__":
         )
     else:
         mcp.run(transport="stdio")
+
+
+if __name__ == "__main__":
+    run_server()

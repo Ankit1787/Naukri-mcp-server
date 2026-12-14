@@ -1,12 +1,12 @@
 [project]
 name = "naukri-job-mcp"
 version = "0.1.0"
-description = "Add your description here"
+description = "MCP server for searching, processing, and exporting Naukri jobs"
 readme = "README.md"
 authors = [
     { name = "Prabhat Chaurasiya", email = "chaurasiyashyamu88@gmail.com" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.10"
 dependencies = [
     "fastmcp>=3.4.6",
     "openpyxl>=3.1.5",

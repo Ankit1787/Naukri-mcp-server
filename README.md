@@ -40,9 +40,7 @@ cd Naukri-mcp-server
 
 ### 2. Install dependencies
 
-uv venv
-
-uv pip install -r requirements.txt
+uv sync
 
 ### 3. Install Playwright browser
 
@@ -52,11 +50,11 @@ uv run playwright install chromium
 
 Copy:
 
-config.example.py
+`config.example.py`
 
 to:
 
-config.py
+`config.py`
 
 Update your:
 
@@ -75,7 +73,19 @@ If the scraper is working you should see:
 
 CARDS|20
 
-and matched jobs.
+and matched jobs. The scraper opens Chromium because Naukri may reject
+headless browsers. You can try `--headless` in environments where it works.
+
+## Run the MCP server
+
+Start it directly:
+
+```text
+uv run naukri-job-mcp
+```
+
+The server uses stdio by default. Run `uv run naukri-job-mcp --http` for
+HTTP transport on port 8000.
 
 ## Full search
 
@@ -95,7 +105,9 @@ Replace:
 
 C:\\PATH\\TO\\Naukri-mcp-server
 
-with your actual project path.
+with your actual project path, and replace `C:\\PATH\\TO\\uv.exe`
+with the path returned by `where uv` on Windows. On macOS/Linux, use the
+path returned by `which uv` and Unix-style project paths.
 
 Save the configuration and restart Claude Desktop.
 
