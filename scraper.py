@@ -166,17 +166,6 @@ def is_matching_job(job, days, min_exp=None, max_exp=None):
     if any(x in title for x in EXCLUDED):
         return False
 
-    text = (
-        job.get("title", "")
-        + " "
-        + job.get("description", "")
-        + " "
-        + job.get("skills", "")
-    ).lower()
-
-    if not any(term in text for term in AI_TERMS):
-        return False
-
     posted = parse_days(job.get("posted", ""))
 
     if posted is not None and posted > days:

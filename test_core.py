@@ -2,7 +2,12 @@ import asyncio
 import unittest
 
 import main
-from scraper import matches_experience, parse_days, parse_experience_range
+from scraper import (
+    is_matching_job,
+    matches_experience,
+    parse_days,
+    parse_experience_range,
+)
 
 
 class ScraperHelperTests(unittest.TestCase):
@@ -18,6 +23,16 @@ class ScraperHelperTests(unittest.TestCase):
     def test_experience_match(self):
         self.assertTrue(matches_experience({"experience": "4-8 Yrs"}, 1, 6))
         self.assertFalse(matches_experience({"experience": "8-10 Yrs"}, 1, 6))
+
+    def test_non_ai_web_role_is_not_filtered_out(self):
+        job = {
+            "title": "React Developer",
+            "description": "Next.js and TypeScript",
+            "skills": "React",
+            "posted": "Today",
+            "experience": "2-4 Yrs",
+        }
+        self.assertTrue(is_matching_job(job, 7, 2, 4))
 
 
 class MCPRegistrationTests(unittest.TestCase):
